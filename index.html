@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="description" content="세라의 작은 방. 노릇한 날개와 하얀 솜털, 제법 큰 자아를 가진 세라마 암탉의 홈페이지. 도트 세라와 놀고 식빵을 수집하세요.">
+  <meta property="og:title" content="개세라 — 살아 있는 식빵의 작은 방">
+  <meta property="og:description" content="오늘도 열심히 아무것도 하지 않는 중. 세라의 방에 놀러 오세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://serama-2026.github.io/chick/assets/sera-loaf.webp">
+  <meta property="og:url" content="https://serama-2026.github.io/chick/">
+  <title>개세라 — 세라의 작은 방</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./sera-sprite.js" defer></script>
+  <script src="./sera-room.js" defer></script>
+  <script src="./sera-content.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">세라의 방으로 바로가기</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bread" viewBox="0 0 24 24"><path d="M6 9C1 7 4 3 8 3h8c4 0 7 4 2 6v11H6Z"/><path d="M9 10v6m6-6v6"/></symbol>
+    <symbol id="i-pet" viewBox="0 0 24 24"><path d="m8 13-2-2c-2-2-4 0-2 3l4 6h9l3-9c1-3-2-3-3 0l-1 2V5c0-3-3-3-3 0v7-9c0-3-3-3-3 0v9-6c0-3-3-3-3 0Z"/></symbol>
+    <symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 21V4m0 4c-6 0-6-5-6-5s6 0 6 5Zm0 5c6 0 6-5 6-5s-6 0-6 5Zm0 5c-6 0-6-5-6-5s6 0 6 5Zm0-10c6 0 6-5 6-5s-6 0-6 5Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><path d="M18 2v4m-2-2h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 17H5a4 4 0 0 1-1-8 6 6 0 0 1 11-3 5 5 0 0 1 4 10h-1M4 21h8m3 0h3M9 17h6"/></symbol>
+    <symbol id="i-stretch" viewBox="0 0 24 24"><path d="M12 7v8m-7-7 7 3 7-3m-7 7-4 6m4-6 4 6"/><circle cx="12" cy="4" r="2"/><path d="M3 2v3M1 3h4m15 0v3m-2-1h4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1 6 8m0-8-6 8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-2v16c4 0 7 0 10 2 3-2 6-2 10-2V3c-4 0-7 0-10 2Zm0 0v16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 10 10-8 10 8M5 8v13h14V8M9 21v-8h6v8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-1 7M3 3v7h7"/></symbol>
+  </svg>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#room" aria-label="개세라 홈">
+        <canvas id="brand-sprite" width="64" height="64" aria-hidden="true"></canvas>
+        <span><strong>개세라<span class="brand-dot">.</span></strong><small>GESERA · OFFICIAL HOME</small></span>
+      </a>
+      <div class="header-right"><span class="online-label"><i></i> 지금, 잘 쉬는 중</span><button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="소리 켜기"><svg><use href="#i-muted"/></svg><span>소리 끔</span></button></div>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="site-title">
+        <div><p class="eyebrow">SMALL CHICKEN, BIG PERSONALITY.</p><h1 id="site-title">세라의 <span>작은 방</span></h1><p class="intro-copy">깃털 달린 식빵 한 덩이.<br class="mobile-break"> 오늘도 열심히 아무것도 하지 않습니다.</p></div>
+        <div class="bread-stamp" aria-label="먹지 마시오. 살아 있는 식빵"><svg><use href="#i-bread"/></svg><span>먹지 마시오</span><small>100% SERA</small></div>
+      </section>
+
+      <nav class="tabs" aria-label="세라 홈페이지 메뉴" role="tablist">
+        <button id="tab-room" class="tab active" role="tab" aria-selected="true" aria-controls="panel-room" data-tab="room"><svg><use href="#i-home"/></svg>세라의 방<span class="tab-note">HOME</span></button>
+        <button id="tab-album" class="tab" role="tab" aria-selected="false" aria-controls="panel-album" tabindex="-1" data-tab="album"><svg><use href="#i-camera"/></svg>궁둥이 앨범<span class="tab-note">ALBUM</span></button>
+        <button id="tab-guide" class="tab" role="tab" aria-selected="false" aria-controls="panel-guide" tabindex="-1" data-tab="guide"><svg><use href="#i-book"/></svg>개세라 도감<span class="tab-note">GUIDE</span></button>
+        <button id="tab-collection" class="tab" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-tab="collection"><svg><use href="#i-bread"/></svg>식빵 수집장<span id="nav-collection-count" class="mini-count">0/8</span></button>
+      </nav>
+
+      <section id="panel-room" class="tab-panel active" role="tabpanel" aria-labelledby="tab-room">
+        <div class="home-grid">
+          <section class="room-card" aria-label="도트 세라와 놀기">
+            <div class="window-bar"><span><i class="small-dot"></i> ROOM 01 <span class="bar-korean">/ 세라 전용 인간 대기실</span></span><div class="light-switch" role="group" aria-label="방 조명"><button id="day-mode" aria-pressed="true" aria-label="낮으로 바꾸기"><svg><use href="#i-sun"/></svg></button><button id="night-mode" aria-pressed="false" aria-label="밤으로 바꾸기"><svg><use href="#i-moon"/></svg></button></div></div>
+            <div class="scene-wrap">
+              <span class="scene-label"><i></i><span id="room-status">집주인 재실 중</span></span>
+              <canvas id="room-canvas" width="480" height="292" tabindex="0" role="button" aria-label="세라를 눌러 쓰다듬기. 바닥을 누르면 그곳으로 걸어갑니다.">포근한 방에서 쉬고 있는 도트 세라. 아래 버튼으로 세라와 놀 수 있어요.</canvas>
+              <span class="scene-hint" id="scene-hint">세라를 톡, 쓰다듬어 주세요</span>
+              <div id="room-pop" class="room-pop" aria-hidden="true"></div>
+            </div>
+            <div class="speech"><span class="speech-name">세라</span><p id="sera-speech">들어왔으면 앉아. 아니, 내가 앉게 네가 누워.</p><span class="speech-caret" aria-hidden="true">▼</span></div>
+            <div class="action-tray" aria-label="세라와 상호작용">
+              <button data-action="pet"><span class="action-icon blush"><svg><use href="#i-pet"/></svg></span><span>쓰다듬기</span></button>
+              <button data-action="feed"><span class="action-icon butter"><svg><use href="#i-grain"/></svg></span><span>간식 주기</span></button>
+              <button data-action="loaf"><span class="action-icon toast"><svg><use href="#i-bread"/></svg></span><span>식빵 굽기</span></button>
+              <button data-action="sleep"><span class="action-icon lilac"><svg><use href="#i-moon"/></svg></span><span>낮잠 자기</span></button>
+              <button data-action="stretch"><span class="action-icon sage"><svg><use href="#i-stretch"/></svg></span><span>쭉 기지개</span></button>
+              <button data-action="fart"><span class="action-icon sky"><svg><use href="#i-cloud"/></svg></span><span>방구 뽕</span></button>
+            </div>
+            <div class="room-foot"><span>평생 무직 · 상시 휴식</span><span>지금까지 <b id="interaction-count">0</b>번 귀여웠습니다</span></div>
+          </section>
+
+          <aside class="sidebar" aria-label="세라 소개와 관찰 기록">
+            <article class="profile-card">
+              <span class="tape" aria-hidden="true"></span><div class="profile-top"><span>RESIDENT NO. 001</span><span class="handwritten">집주인입니다</span></div>
+              <button class="profile-photo" data-photo="0" aria-label="세라가 다리를 뻗고 쉬는 사진 크게 보기"><img src="./assets/sera-loaf.webp" alt="사람 품에 기대어 한쪽 노란 발을 쭉 뻗고 쉬는 세라" width="1536" height="1340" fetchpriority="high"><span>다리까지 꺼낸 식빵</span></button>
+              <div class="profile-name"><h2>세라 <small>SERA</small></h2><span class="tiny-seal">실물 있음</span></div>
+              <p class="profile-description">세라마 암탉. 노릇한 날개,<br>하얀 솜털, 제법 큰 자아.</p>
+              <dl class="profile-facts"><div><dt>몸무게</dt><dd>300–350g</dd></div><div><dt>주거 형태</dt><dd>인간 위</dd></div><div><dt>특기</dt><dd>아무것도 안 하기</dd></div></dl>
+            </article>
+            <div class="status-card"><div class="status-heading"><h3>오늘의 식빵 상태</h3><span id="mood-label">말랑말랑</span></div><div class="meter-row"><span>포근함</span><meter id="cozy-meter" min="0" max="100" value="76" aria-label="포근함">76%</meter><b id="cozy-value">76</b></div><div class="meter-row"><span>배부름</span><meter id="full-meter" min="0" max="100" value="72" aria-label="배부름">72%</meter><b id="full-value">72</b></div><div class="meter-row pride"><span>자존심</span><meter min="0" max="100" value="100" aria-label="자존심">100%</meter><b>∞</b></div><p>방문하지 않는 동안에도 세라는 잘 쉬어요.</p></div>
+          </aside>
+        </div>
+
+        <section class="daily-strip" aria-label="세라의 생활 철학"><span class="daily-label">TODAY'S SERA</span><p id="daily-quote">날개는 있지만, 배송은 인간이 합니다.</p><button id="quote-next" class="icon-button" aria-label="다른 세라 한마디 보기"><svg><use href="#i-replay"/></svg></button></section>
+        <section class="lower-grid">
+          <article class="news-card"><div class="section-kicker"><span>THE GESERA TIMES</span><span class="fiction-label">닭소리일보 · 가상 속보</span></div><div class="news-body"><span class="news-number" id="news-number">01</span><div><h2 id="news-title">식빵, 제 발로 인간 위에 입주.</h2><p id="news-body">월세 협상은 꼬꼬 한마디로 결렬되었습니다.</p></div></div><button id="news-next" class="text-button">다음 속보 <svg><use href="#i-arrow"/></svg></button></article>
+          <article class="bakery-card"><div><span class="section-kicker">SERA'S BAKERY</span><h2>오늘은 어떤 식빵?</h2><p>세라와 놀다 보면<br>조금씩 채워지는 식빵 수집장.</p><button class="text-button" data-open-tab="collection">수집장 펼치기 <svg><use href="#i-arrow"/></svg></button></div><canvas id="bakery-sprite" width="128" height="128" aria-label="낮잠 자는 도트 세라"></canvas></article>
+        </section>
+      </section>
+
+      <section id="panel-album" class="tab-panel" role="tabpanel" aria-labelledby="tab-album" hidden>
+        <header class="section-intro"><p class="eyebrow">THE VERY IMPORTANT ARCHIVE</p><h2>궁둥이도 기록이 된다.</h2><p>잘 쉬고, 잘 부풀고, 기어코 무릎에 올라간 날들.<br>사진을 누르면 크게 볼 수 있어요.</p></header>
+        <div class="album-grid" id="album-grid"></div>
+        <p class="album-note">사진 속 주인공은 전부 같은 닭입니다. 포장 상태만 다릅니다.</p>
+      </section>
+
+      <section id="panel-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+        <header class="section-intro"><p class="eyebrow">A SMALL ENCYCLOPEDIA OF SERA</p><h2>닭인데, 설명이 좀 깁니다.</h2><p>분류: 세라마 암탉. 별칭: 개세라, 살아 있는 식빵.<br>이하 내용은 귀여움 때문에 작성된 다소 편파적인 도감입니다.</p></header>
+        <div class="guide-banner"><canvas id="guide-sprite" width="256" height="256" aria-label="기지개 켜는 도트 세라"></canvas><div><span class="eyebrow">SPECIMEN 001</span><h3>노릇한 날개.<br>하얀 솜털.<br><em>거대한 자아.</em></h3><p>작게 태어났다고 작게 살지는 않습니다.</p></div></div>
+        <div id="guide-grid" class="guide-grid"></div>
+        <div class="talk-box"><div><h3>세라에게 한마디</h3><p>이 닭은 사료와 침대에 관한 견해가 확고합니다.</p></div><form id="talk-form"><label class="sr-only" for="talk-input">세라에게 할 말</label><input id="talk-input" name="message" placeholder="세라야 뭐 해?" maxlength="120" autocomplete="off"><button type="submit" aria-label="세라에게 말 걸기"><svg><use href="#i-arrow"/></svg></button></form><p id="talk-reply" role="status">꼬꼬. (일단 인간이 누워야 대화가 시작됨.)</p></div>
+      </section>
+
+      <section id="panel-collection" class="tab-panel" role="tabpanel" aria-labelledby="tab-collection" hidden>
+        <header class="section-intro collection-heading"><div><p class="eyebrow">FRESH FROM THE HUMAN</p><h2>식빵 수집장</h2><p>굽는 방법은 전부 다르지만, 원재료는 언제나 세라 100%.</p></div><div class="collection-total"><b id="collection-total">0</b><span> / 8<br>종의 식빵 발견</span></div></header>
+        <div class="collection-progress" aria-hidden="true"><span id="collection-progress"></span></div>
+        <div class="collection-grid" id="collection-grid"></div>
+        <div class="collection-note"><svg><use href="#i-bread"/></svg><p>세라의 방에서 쓰다듬고, 간식을 주고, 쉬게 해 주세요.<br>수집 기록은 이 브라우저에 자동으로 남아요. 유료 뽑기는 없습니다.</p><button class="text-button" data-open-tab="room">세라한테 가기 <svg><use href="#i-arrow"/></svg></button></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-brand">GESERA<span>살아 있는 식빵의 공식 거처.</span></div><p>식빵에 자아를 부여했으면, 끝까지 귀여워할 것.</p><span class="footer-credit">© 2026 SERA'S LITTLE ROOM</span></footer>
+  </div>
+
+  <dialog id="photo-dialog" aria-labelledby="photo-caption"><button id="photo-close" class="dialog-close" aria-label="사진 닫기"><svg><use href="#i-close"/></svg></button><figure><img id="dialog-image" alt=""><figcaption id="photo-caption"></figcaption></figure><div class="photo-controls"><button id="photo-prev" aria-label="이전 사진">← 이전</button><span id="photo-index">1 / 4</span><button id="photo-next" aria-label="다음 사진">다음 →</button></div></dialog>
+  <div id="toast" class="toast" role="status"></div><div id="announcer" class="sr-only" aria-live="polite"></div>
+  <noscript><p class="noscript-notice">세라와 놀려면 브라우저의 자바스크립트를 켜 주세요. 실제 세라 사진과 소개는 그대로 볼 수 있어요.</p></noscript>
+</body>
+</html>
