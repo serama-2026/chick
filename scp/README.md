@@ -1,0 +1,7 @@
+# SCP-0350-KO Archive
+
+- [돌아갈 곳](0350-ko.html) — 정식 개체 문서
+- [SCP-682 교차 실험](682.html) — 부록 0350-KO-5
+- [최초 초안](draft.html) — 비정사 개그 버전
+
+세라를 바탕으로 한 비공식 창작물. SCP-682 원전: https://scp-wiki.wikidot.com/scp-682 (SCP Wiki 기여자). 창작 텍스트는 CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)을 따릅니다.
