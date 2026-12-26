@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),cv=$('screen'),c=cv.getContext('2d'),names=['유진','이안','하진','로웰','미카','도윤','에린'],levels=[5,5,4,4,4,3,3],best=[2,1,0,3,2,0,1],jobs=['본능','통찰','애착','억압'],roman=['','','','Ⅲ','Ⅳ','Ⅴ'],rooms=['신의 응석','밤의 안쪽'],key='sera-shift-v1',rates=[[[40,45,45],[45,55,60],[60,70,75],[35,50,55]],[[50,55,60],[30,40,45],[60,65,75],[5,10,15]]];
 const fresh=(day=1)=>({day,pe:0,q:[2,4],team:names.map(()=>({hp:125,sp:125})),perch:-1,eggs:0,away:0,met:false,sleep:false,log:['근무 개시 · 방과 직원을 고르고 작업을 지시하세요.'],turn:0});
-let S=fresh(),room=location.hash==='#350'?1:0,who=0,task=null,ready=false,paused=false,speed=1,clock=0,last=0,tap=-9,boxes=[],bg,girl,hen,staff;
+let S=fresh(),room=location.hash==='#350'?1:0,who=0,task=null,ready=false,paused=false,speed=1,clock=0,last=0,tap=-9,boxes=[],bg,girl,hen,ward;
 try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{$('badge').textContent='저장 불가'}}
 const agentNow=()=>S.team[who],alive=a=>a.hp>0&&a.sp>0,blessed=()=>S.team.filter(a=>a.gold).length,brood=()=>S.eggs===2,alarm=()=>S.q.indexOf(0),clamp=x=>Math.max(0,Math.min(x,1)),boost=(a,n)=>{a.hp=Math.min(125,a.hp+n);a.sp=Math.min(125,a.sp+n)};
@@ -108,32 +108,29 @@ function sheet(im,n){
 function dot(x,y,s,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),s,s)}
 function circle(x,y,r,color,line=false){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(line){c.strokeStyle=color;c.stroke()}else{c.fillStyle=color;c.fill()}}
 function draw(){
- let j=task?.j??-1,t=task?.t||0,m=clock,step=Math.floor(m*7),blink=m%7,active=task&&t>1.5&&t<8,enter=clamp(t/1.5),leave=j<4?clamp((t-8)/1.4):0,breach=alarm()>=0,duo=j===4||j===6||S.sleep,night=S.sleep||(j===6&&t>5),red=!room||duo;
- c.imageSmoothingEnabled=false;c.drawImage(bg,0,red?0:bg.height/2,bg.width,bg.height/2,0,0,480,240);
+ let j=task?.j??-1,t=task?.t||0,m=clock,step=Math.floor(m*7),blink=m%7,active=task&&t>1.5&&t<8,breach=alarm()>=0,duo=j===4||j===6||S.sleep,night=S.sleep||(j===6&&t>5),red=!room||duo;
+ c.setTransform(3,0,0,3,0,0);
+ c.imageSmoothingEnabled=red;
+ if(red){c.imageSmoothingQuality='high';c.drawImage(ward,0,0,480,240)}
+ else c.drawImage(bg,0,bg.height/2,bg.width,bg.height/2,0,0,480,240);
  if(breach&&!night){c.fillStyle='rgba(170,12,32,'+(.11+.09*Math.sin(m*5))+')';c.fillRect(0,0,480,240)}
  if(night||room&&active&&j===2){c.fillStyle=night?'#10194498':'#15144055';c.fillRect(0,0,480,240)}
  for(let i=0;i<62;i++){let x=(i*137+Math.sin(m+i)*4+480)%480,y=(i*59+m*(2+i%6))%222;if(Math.sin(m*2+i)>.2){dot(x,y,i%3?1:2,i%2?'#ffe5a2':'#fff4dc');if(i%9===0){dot(x-1,y,1,'#fcbb70');dot(x,y+1,1,'#fcbb70')}}}
- let wx=51+(room?135:154)*(enter-leave),wy=222;
  if(red){
- let gy=207+Math.round(Math.sin(m*2)*1.4)+(duo?6:0),gx=353;
- if(!night){
- let r=breach?72:54;circle(gx,gy-122,r,'#ffc15c',true);circle(gx,gy-122,r-3,'#b16c41',true);
- for(let i=0;i<7;i++){let a=i*6.283/7-1.57+Math.sin(m*1.3)*.07,x=gx+r*Math.cos(a),y=gy-122+r*Math.sin(a);circle(x,y,10,'#532038');circle(x,y,9,'#edaf5e',true);circle(x,y,7,'#a02748');c.fillStyle='#330e27';c.fillRect(x-6,y-2,12,active||breach?5:2);for(let k=-4;k<5;k+=3)dot(x+k,y-2,2,'#ffddc2')}
- }
- let f=night?1:j===6?(t<3?3:2):duo?(t>4?2:0):breach?3:m-tap<1.6?2:active?(t>6.6&&j!==3?3:t%2<1?2:0):blink>5.8?1:0;
- girl(f,gx,gy,164,f<2);
- }
- if(task&&j!==6){
- let f=t<1.5||leave?1+step%2:j===4?6:j===5?(room?5:6):task.prayer&&t<2.6?8:task.label==='재우기'?8:room?[4,3,5,7][j]:[4,3,6,6][j];
- if(agentNow().gold){circle(wx,wy-111,11,'#ffe074',true);circle(wx,wy-111,9,'#ffa937',true)}
- staff(f,wx,wy+(f===1?2:0),116,!!leave);
- if(f===3&&t%2<1)dot(wx+21,wy-59,3,'#ffcd66')
+ const f=night?1:j===6?(t<3?3:2):duo?(t>4?2:0):breach?3:m-tap<1.6?2:active?(t%2<1?2:0):blink>5.8?1:0;
+ // Uneven sheet gutters: align seated boots and keep the floating halo clear.
+ const [sx,sy,w,h]=[[48,0,534,590],[675,0,534,590],[48,622,534,596],[650,594,580,655]][f];
+ const lift=f===3?16+5*Math.sin(m*2):0;
+ const height=f===3?177:184+Math.sin(m*2)*1.15;
+ const width=height*w/h;
+ c.drawImage(girl,sx,sy,w,h,(f===3?291:309)-width/2,221-height-lift,width,height);
+ c.imageSmoothingEnabled=false;
  }
  if(!red||duo){
  let x=330,y=204,f=0,size=62,flip=false;
  if(duo){
  let u=S.sleep?1:clamp((t-1)/3.7);
- x=63+240*u;y=222-79*clamp((u-.65)/.35)-Math.abs(Math.sin(Math.PI*clamp((u-.65)/.35)))*36;
+ x=63+224*u;y=222-82*clamp((u-.65)/.35)-Math.abs(Math.sin(Math.PI*clamp((u-.65)/.35)))*36;
  flip=true;size=50;f=u<.65?1+step%2:u<1?5:night?7:3;
  }else{
  if(S.eggs){circle(309,194,8,'#ffdc9d');circle(307,191,3,'#fff3dc');if(brood()){circle(346,195,9,'#f8ce8e');circle(346,195,8,'#443670');dot(343,191,3,'#fffad9')}}
@@ -156,4 +153,4 @@ function draw(){
 }
 function frame(ts){let dt=last?Math.min(12,(ts-last)/1000):0;if(last&&dt<.032)return requestAnimationFrame(frame);last=ts;if(!paused){clock+=dt*(task?speed:1);let delta=dt*speed;while(task&&delta>0){update(Math.min(delta,.08));delta-=.08}draw()}requestAnimationFrame(frame)}
 show();
-Promise.all([bgSrc,girlSrc,henSrc,staffSrc].map(load)).then(([b,g,h,s])=>{bg=b;girl=sheet(g,2);hen=sheet(h,3);staff=sheet(s,3);ready=true;switchRoom(alarm()<0?room:alarm());draw();requestAnimationFrame(frame)}).catch(()=>say('격리실 그림을 불러오지 못했습니다. 페이지를 새로고침해 주세요.'));
+Promise.all([bgSrc,'art/905-poses.png',henSrc,'art/905-ward.png'].map(load)).then(([b,g,h,s])=>{bg=b;girl=g;hen=sheet(h,3);ward=s;ready=true;switchRoom(alarm()<0?room:alarm());draw();requestAnimationFrame(frame)}).catch(()=>say('격리실 그림을 불러오지 못했습니다. 페이지를 새로고침해 주세요.'));
