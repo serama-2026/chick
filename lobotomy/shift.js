@@ -33,7 +33,7 @@ function show(){
  if(!b&&S.met&&brood())add('그대로 둔다 · 안식일',()=>start(6));
  if(!b&&!S.team.some(x=>alive(x)&&!x.gold))add('비상 제압　−15 PE',()=>start(5));
  else add((b?'둥지 정리':'사담')+' · 제압　−15 PE',()=>start(5),!alive(a)||(!b&&a.gold));
- }else if(S.sleep){hint="안식일"} 
+ }
  else if(brood()&&S.team[S.perch]?.gold&&!S.met){add('소개해 주기 · '+names[S.perch],()=>{who=S.perch;room=0;start(4)},!alive(S.team[S.perch]));hint='횃대와 세라가 함께 병실을 방문할 수 있어요.'}
  else if(S.met&&brood())hint='신의 응석에게 은총 보유 직원을 다시 보내 대미사를 열어 보세요.';
  if((S.pe>=140||S.sleep)&&b<0)add('근무 종료 · 다음 날로',()=>restart(S.day+1));
@@ -42,7 +42,7 @@ function show(){
 function restart(d){task=null;paused=false;let gift=S.gift;S=fresh(d);S.gift=gift;who=0;save();switchRoom(room)}
 function switchRoom(r){room=r;location.hash=r?'350':'905';boxes=[];tap=-9;$('state').textContent='작업 대기';say(S.sleep?'세상의 모든 입이 조용해졌습니다.':alarm()>=0?'탈출 경보 · 제압 명령을 내려 주세요.':r?'세라가 목을 쭉 빼고 이쪽을 봅니다.':'“저번 얘기, 뒷부분 생각해 왔어?”');show()}
 $('god').onclick=()=>switchRoom(0);$('sera').onclick=()=>switchRoom(1);$('crew').onchange=e=>{who=+e.target.value;show()};
-$('pause').onclick=()=>{paused=!paused;show()};$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;show()};
+$('pause').onclick=()=>{paused=!paused;last=performance.now();show()};$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;show()};
 $('reset').onclick=()=>{if(confirm('오늘의 생산량과 직원 상태를 초기화할까요?'))restart(S.day)};
 cv.onclick=()=>{if(ready&&!task&&!paused&&!S.sleep&&alarm()<0){tap=clock;say(room?'웕……! 세라가 유리창을 향해 뛰어옵니다.':'“거기서 보고 있는 거 다 알아. 들어오시지?”')}};
 cv.onkeydown=e=>{if(e.key==='Enter')cv.click()};
@@ -50,7 +50,7 @@ const lines=[
  ['“국물 맛만 볼 거야. 계산은 반반이지?”','“잠깐. 그 사람 장례식이 어제였잖아.”','“그래서? 걔가 먼저 고백했어?”','“어디 해 봐. 내가 모르는 얘기로.”'],
  ['직원이 모이를 숨기는 과정을 처음부터 끝까지 지켜보았습니다.','세라가 방금 정돈한 짚을 걷어찹니다.','한쪽 발이 사라졌습니다.','장갑이 어디서 끝나는지 알아낸 모양입니다.']];
 function start(j){
- if(task||paused||!ready)return;
+ if(task||paused||!ready)return;last=performance.now();
  let a=agentNow();boxes=[];task={j,t:0,label:j<4?workName(j):['소개해 주기','제압','안식일'][j-4],rate:j<4?chance(j):0,prayer:!room&&a.gold&&j<4};
  $('state').textContent=names[who]+' · '+task.label;say(j===6?'종이 울렸습니다. 작은 새의 깃털이 부풀어 오릅니다.':names[who]+' 직원이 격리실에 들어갑니다.');show()
 }
@@ -154,6 +154,6 @@ function draw(){
  hen(f,x,y+Math.round(Math.sin(m*3)),size,flip);
  }
 }
-function frame(ts){let dt=last?Math.min(.12,(ts-last)/1000):0;if(last&&dt<.032)return requestAnimationFrame(frame);last=ts;if(!paused){clock+=dt*(task?speed:1);update(dt*speed);draw()}requestAnimationFrame(frame)}
+function frame(ts){let dt=last?Math.min(12,(ts-last)/1000):0;if(last&&dt<.032)return requestAnimationFrame(frame);last=ts;if(!paused){clock+=dt*(task?speed:1);let delta=dt*speed;while(task&&delta>0){update(Math.min(delta,.08));delta-=.08}draw()}requestAnimationFrame(frame)}
 show();
 Promise.all([bgSrc,girlSrc,henSrc,staffSrc].map(load)).then(([b,g,h,s])=>{bg=b;girl=sheet(g,2);hen=sheet(h,3);staff=sheet(s,3);ready=true;switchRoom(alarm()<0?room:alarm());draw();requestAnimationFrame(frame)}).catch(()=>say('격리실 그림을 불러오지 못했습니다. 페이지를 새로고침해 주세요.'));
